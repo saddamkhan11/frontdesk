@@ -1,0 +1,30 @@
+# Render "Blueprint": New -> Blueprint -> pick this repo. Creates the FastAPI backend.
+# NOTE: the embedding model needs ~700 MB RAM. Render's free/starter (512 MB) instances
+# can run out of memory, so this uses the "standard" plan. Railway also works (see README).
+services:
+  - type: web
+    name: societydesk-api
+    runtime: python
+    rootDir: backend
+    plan: standard
+    # Download the embedding model during the BUILD so the first chat isn't slow.
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python -c "from app.services.rag import embed_query; embed_query('warm up')"
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: RESEND_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false # e.g. https://societydesk.vercel.app,http://localhost:3000

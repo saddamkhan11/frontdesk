@@ -1,0 +1,40 @@
+# Runs the whole app on ONE EC2 server:
+#
+#   Internet --443--> caddy --/api/*--> backend  (FastAPI :8000)
+#                           \--/*-----> frontend (Next.js :3000)
+#
+# Only Caddy is exposed to the internet. It gets a free HTTPS certificate
+# from Let's Encrypt automatically. Database + auth stay on Supabase.
+#
+# Usage (on the server, inside deploy/aws):  docker compose up -d --build
+
+services:
+  backend:
+    build: ../../backend
+    env_file: .env            # SUPABASE_*, GROQ_*, RESEND_*, FRONTEND_URL
+    restart: unless-stopped   # come back after crashes and server reboots
+    mem_limit: 1200m          # embedding model needs ~700 MB
+
+  frontend:
+    build:
+      context: ../../frontend
+      args:                   # baked into the JS at build time (public values only)
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_API_URL: /api   # same domain -> no CORS problems
+    restart: unless-stopped
+    depends_on: [backend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data      # keeps HTTPS certificates across restarts
+    depends_on: [frontend, backend]
+
+volumes:
+  caddy_data:

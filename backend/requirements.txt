@@ -1,0 +1,22 @@
+# --- Web API ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4      # reads .env into a typed Settings object
+python-multipart>=0.0.9     # needed for file uploads (PDF, CSV)
+httpx>=0.27                 # HTTP client: Resend email API + FastAPI TestClient
+
+# --- Database ---
+supabase>=2.10              # Supabase Python client (Postgres via REST + Auth)
+psycopg[binary]>=3.2        # direct Postgres connection, only for scripts/migrate.py
+
+# --- AI ---
+groq>=0.11                  # Groq LLM API (function calling)
+langgraph>=0.2              # multi-agent graph (supervisor + specialists)
+
+# --- RAG ---
+pypdf>=5.0                  # PDF -> text per page
+fastembed>=0.4              # local ONNX embeddings (no PyTorch needed, small install)
+
+# --- Seed data + tests ---
+fpdf2>=2.7                  # generates the demo bylaws/minutes PDFs
+pytest>=8.3

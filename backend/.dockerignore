@@ -1,0 +1,7 @@
+.venv
+__pycache__
+.pytest_cache
+.model_cache
+seed_data
+.env
+Dockerfile

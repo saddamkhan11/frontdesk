@@ -1,0 +1,16 @@
+# Caddy = web server / reverse proxy with AUTOMATIC HTTPS.
+# {$DOMAIN} comes from the .env file, e.g. 13-201-55-10.sslip.io or societydesk.yourdomain.com
+
+{$DOMAIN} {
+	encode gzip
+
+	# /api/chat -> backend receives /chat ("handle_path" strips the /api prefix).
+	handle_path /api/* {
+		reverse_proxy backend:8000
+	}
+
+	# Everything else -> the Next.js website.
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
