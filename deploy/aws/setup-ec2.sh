@@ -28,4 +28,4 @@ if [ ! -f /swapfile ]; then
 fi
 
 echo "==> Done. Log out and back in (so the docker group applies), then:"
-echo "    cd deploy/aws && cp .env.example .env && nano .env && docker compose up -d --build"
+echo "    bash ~/societydesk/deploy/aws/configure.sh"

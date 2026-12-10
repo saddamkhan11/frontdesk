@@ -1,5 +1,7 @@
 # Deploying SocietyDesk on AWS (EC2 + Docker Compose)
 
+> **New to AWS?** Follow [STEP_BY_STEP.md](STEP_BY_STEP.md) instead: a click-by-click beginner guide for frontdesk.atomtechsolution.com.
+
 ## What we deploy
 
 ```mermaid
@@ -57,25 +59,25 @@ Note the IP, e.g. `13.201.55.10`. Your subdomain will point to it in the next st
 
 ## Step 2b: Point your Hostinger subdomain at the server
 Do this **before step 6**: Caddy can only get the HTTPS certificate once the name already points at the server.
-The examples use `societydesk.atomtechsolution.com`. Use your real domain.
+The examples use `frontdesk.atomtechsolution.com`. Use your real domain.
 
 1. Log in to **hPanel** (hpanel.hostinger.com) → **Domains** → your domain → **DNS / Nameservers** → **DNS records**.
 2. Add a record:
 
    | Type | Name | Points to | TTL |
    |---|---|---|---|
-   | **A** | `societydesk` | your Elastic IP, e.g. `13.201.55.10` | 300 (or the default) |
+   | **A** | `frontdesk` | your Elastic IP, e.g. `13.201.55.10` | 300 (or the default) |
 
    *Name* is only the part before your domain. Hostinger adds `.atomtechsolution.com` itself.
-3. If a record with the same name already exists (A, AAAA or CNAME `societydesk`), delete it so the name points only to AWS.
+3. If a record with the same name already exists (A, AAAA or CNAME `frontdesk`), delete it so the name points only to AWS.
 4. If you see **CAA** records, one must allow `letsencrypt.org`, or the free certificate is refused. With no CAA records at all, it's fine.
 5. Wait a few minutes, then check from PowerShell on your PC. It must print your Elastic IP:
    ```powershell
-   Resolve-DnsName societydesk.atomtechsolution.com -Type A
+   Resolve-DnsName frontdesk.atomtechsolution.com -Type A
    ```
 
 > Your domain's nameservers must be Hostinger's (the default). If the domain uses Cloudflare or other nameservers, add the A record there instead.
-> Your main website (`atomtechsolution.com`) is not affected. Only the `societydesk.` subdomain goes to AWS.
+> Your main website (`atomtechsolution.com`) is not affected. Only the `frontdesk.` subdomain goes to AWS.
 
 ## Step 3: Connect with SSH (from Windows PowerShell)
 ```powershell
@@ -103,8 +105,8 @@ nano .env          # fill everything (values below)
 ```
 The two address lines must match your subdomain exactly:
 ```
-DOMAIN=societydesk.atomtechsolution.com
-FRONTEND_URL=https://societydesk.atomtechsolution.com
+DOMAIN=frontdesk.atomtechsolution.com
+FRONTEND_URL=https://frontdesk.atomtechsolution.com
 ```
 Copy the other values from your local `backend/.env` and `frontend/.env.local`
 (`NEXT_PUBLIC_SUPABASE_ANON_KEY` = the publishable key, `SUPABASE_SERVICE_ROLE_KEY` = the secret key).
@@ -118,7 +120,7 @@ docker compose logs -f caddy      # wait for "certificate obtained successfully"
 ```
 
 ## Step 7: Tell Supabase the new address
-Supabase → **Authentication → URL Configuration** → **Site URL** = `https://societydesk.atomtechsolution.com`.
+Supabase → **Authentication → URL Configuration** → **Site URL** = `https://frontdesk.atomtechsolution.com`.
 Also add it under **Redirect URLs**.
 
 ## Step 8: Load demo data and check it
@@ -126,9 +128,9 @@ Also add it under **Redirect URLs**.
 docker compose exec backend python -m scripts.seed
 ```
 Open in your browser:
-- `https://societydesk.atomtechsolution.com`: landing page. Log in as `gulshan.admin@example.com` / `Demo@12345`.
-- `https://societydesk.atomtechsolution.com/api/health/db` → `{"status":"ok","database":"connected"}`
-- `https://societydesk.atomtechsolution.com/api/docs`: interactive API docs
+- `https://frontdesk.atomtechsolution.com`: landing page. Log in as `gulshan.admin@example.com` / `Demo@12345`.
+- `https://frontdesk.atomtechsolution.com/api/health/db` → `{"status":"ok","database":"connected"}`
+- `https://frontdesk.atomtechsolution.com/api/docs`: interactive API docs
 
 Put the link in the README's **Live app** row.
 
