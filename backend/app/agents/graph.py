@@ -12,6 +12,7 @@ LangGraph gives us the graph structure (nodes + conditional edges + shared state
 which makes adding a new specialist just "add a node + an edge".
 """
 import json
+import re
 from typing import TypedDict
 
 from langchain_core.runnables import RunnableConfig
@@ -124,8 +125,23 @@ def build_graph():
 GRAPH = build_graph()
 
 
+CITATION = re.compile(r"\s*\[([^\[\]]+?, page \d+)\]")
+
+
+def remove_unbacked_citations(answer: str, sources: list[dict]) -> str:
+    """Delete any [Label, page N] that no search actually returned this turn.
+
+    The prompt forbids invented citations, but a prompt is only a hint to the LLM.
+    A fake citation would look like proof from the bylaws, so the CODE enforces it:
+    a citation survives only if its label is in ctx.sources (filled by the search tools).
+    """
+    real = {s["citation"] for s in sources}
+    return CITATION.sub(lambda m: m.group(0) if m.group(1) in real else "", answer).strip()
+
+
 def run_agent(ctx: AgentContext, message: str, history: list[dict] | None = None) -> dict:
     final = GRAPH.invoke({"message": message, "history": history or []},
                          config={"configurable": {"ctx": ctx}})
-    return {"agent": final.get("route"), "answer": final.get("answer", ""),
+    answer = remove_unbacked_citations(final.get("answer", ""), ctx.sources)
+    return {"agent": final.get("route"), "answer": answer,
             "steps": ctx.steps, "sources": ctx.sources, "approvals": ctx.approvals}

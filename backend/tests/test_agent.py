@@ -94,3 +94,14 @@ def test_step_limit_forces_final_answer(db, resident, monkeypatch):
     script(monkeypatch, [msg('{"agent": "dues"}'), *looping, msg("Final answer")])
     result = graph.run_agent(AgentContext(db=db, member=resident), "dues?")
     assert result["answer"] == "Final answer"
+
+
+def test_invented_citation_is_removed():
+    """A citation the search never returned (the 'dues' bug) is deleted; a real one stays."""
+    answer = "December tak paid nahi hai. [Bylaws 2023, page 3]"
+    assert graph.remove_unbacked_citations(answer, []) == "December tak paid nahi hai."
+
+    sources = [{"citation": "Minutes 12 Aug 2026, page 1", "content": "...", "similarity": 0.9}]
+    answer = "Rs 1,200 per month [Minutes 12 Aug 2026, page 1] and pool 6am [Bylaws 2023, page 9]."
+    assert graph.remove_unbacked_citations(answer, sources) == \
+        "Rs 1,200 per month [Minutes 12 Aug 2026, page 1] and pool 6am."
