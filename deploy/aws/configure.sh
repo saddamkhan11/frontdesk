@@ -12,9 +12,16 @@ ask() {            # ask "Question" default  -> prints the answer (or the defaul
 }
 ask_secret() {     # like ask, but the typed/pasted text is NOT shown on screen
   local answer
-  read -r -s -p "$1: " answer; echo >&2
-  [ -z "$answer" ] && { echo "This value is required." >&2; exit 1; }
-  echo "$answer"
+  while true; do
+    read -r -s -p "$1: " answer; echo >&2
+    answer=$(echo "$answer" | tr -d '[:space:]')   # drop stray spaces/newlines from copy-paste
+    # Hidden input looks like "nothing happened", so confirm what we got (start + length only).
+    if [ -n "$answer" ]; then
+      echo "   ✓ received ${#answer} characters, starts with: ${answer:0:8}..." >&2
+      echo "$answer"; return
+    fi
+    echo "   ✗ nothing received. Paste with right-click → Paste (or Ctrl+Shift+V), then press Enter." >&2
+  done
 }
 
 echo "== SocietyDesk settings (press Enter to keep the value in [brackets]) =="
