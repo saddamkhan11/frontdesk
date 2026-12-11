@@ -29,6 +29,10 @@ Technicians are stored as records only (no login in v1).
 | Resident, flat B-304 | sara.b304@example.com | Gulshan Heights |
 | Resident, flat A-101 | ali.a101@example.com | Gulshan Heights |
 | Admin (isolation demo) | clifton.admin@example.com | Clifton Towers (join code `CT-7350`) |
+| Admin (Treasurer), flat B-202 | rahat.admin@example.com | Rahat Residency, 48 flats (join code `RR-5170`) |
+| Admin (President), flat C-401 | rahat.president@example.com | Rahat Residency |
+| Resident, flat C-203 (has unpaid dues) | bilal.c203@example.com | Rahat Residency |
+| Resident, flat A-201 (always pays) | ayesha.a201@example.com | Rahat Residency |
 
 ---
 
@@ -84,6 +88,7 @@ backend/                      FastAPI
   app/agents/prompts.py       system prompts
   app/routers/                REST endpoints
   scripts/seed.py             demo data (2 buildings, PDFs, users)
+  scripts/seed_rahat.py       fuller 3rd demo building (Rahat Residency, 48 flats); touches only that building
   scripts/rag_eval.py         retrieval evaluation (10 questions)
   tests/                      pytest (fake in-memory DB) + optional integration test
 supabase/migrations/          0001 schema · 0002 RLS · 0003 RAG search function
@@ -162,6 +167,7 @@ the minutes about the fee increase compete with the bylaw. Run the script after 
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    copy .env.example .env        # fill SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GROQ_API_KEY
+   .\.venv\Scripts\python.exe -m scripts.seed_rahat # optional: adds Rahat Residency only
    .\.venv\Scripts\python.exe -m scripts.seed       # demo data (downloads the embedding model once)
    .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
    ```

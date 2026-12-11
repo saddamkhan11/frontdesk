@@ -136,3 +136,144 @@ Rule 5 - Repairs
 All plumbing, including common risers, is handled by the association's contractor; residents
 pay only for fixtures inside the apartment.""",
 ]
+
+
+# ============================================================================
+# Rahat Residency (Federal B Area) - a fuller, realistic third demo building.
+# Used by scripts/seed_rahat.py. Still FICTIONAL: names, numbers and decisions are made up.
+# ============================================================================
+RAHAT_BYLAWS = [
+    """RAHAT RESIDENCY OWNERS ASSOCIATION - BYLAWS 2022
+Block 7, Federal B Area, Karachi. 48 flats in Block A, Block B and Block C (4 floors, 4 flats per floor).
+Adopted by the General Body on 16 January 2022. Registered with the Registrar of Societies, Sindh.
+
+Section 1 - Managing Committee
+The Managing Committee has five members: President, General Secretary, Treasurer and two members.
+It is elected every two years at the Annual General Meeting (AGM) held in January.
+A committee meeting needs at least three members present (quorum). Decisions are made by majority vote.
+The minutes of every meeting are shared in the residents WhatsApp group and kept in this system.""",
+
+    """Section 2 - Monthly Maintenance Charges
+2.1 Every flat pays a monthly maintenance charge of Rs 4,500, due by the 7th of each month.
+2.2 The charge covers: two security guards (day and night), electricity of common areas and the water pump,
+lift service contract, sweeper salary, cleaning of the underground and overhead tanks twice a year,
+and a contribution of Rs 500 per flat to the Sinking Fund for major repairs.
+2.3 Payment by bank transfer to the association account or in cash to the Treasurer against a printed receipt.
+2.4 A late fee of Rs 300 is charged if the payment is received after the 15th of the month.
+2.5 A flat with dues pending for more than 3 months loses its generator connection until dues are cleared,
+after one written notice.""",
+
+    """Section 3 - Repairs and Responsibility
+3.1 Repairs inside a flat (taps, geysers, flat wiring, doors, tiles) are paid by the flat owner.
+3.2 Common areas (stairs, corridors, roof, lifts, main water lines, boundary wall, gate) are maintained
+by the association from the maintenance fund.
+3.3 Seepage: if water leaks into a flat from the flat above, the owner of the upper flat must repair the
+cause within 7 days of being informed. If not repaired, the committee may get it repaired and recover the cost.
+3.4 Major repairs costing more than Rs 100,000 need approval of the General Body or a special meeting.
+3.5 Renovation work with drilling or hammering is allowed only from 10 am to 6 pm, Monday to Saturday.
+Construction material may not be stored in corridors or stairs for more than 24 hours.""",
+
+    """Section 4 - Water, Electricity and Generator
+4.1 KWSC water is shared through the underground tank. When KWSC supply is short, the committee orders
+water tankers and divides the cost equally among all flats.
+4.2 Each flat has its own K-Electric meter and pays its own bill. Common area electricity is paid by the association.
+4.3 The building generator runs the lifts, water pump, corridor lights and one light and fan point per flat
+during load shedding. A separate generator charge (fuel) may be decided by the committee each quarter.
+4.4 Residents must not connect heavy appliances such as ACs, geysers or irons to the generator line.
+
+Section 5 - Parking
+5.1 Each flat gets one car parking space with a parking sticker. A second car may park only in visitor spaces
+after 9 pm. Motorbikes park in the marked bike area near the gate.
+5.2 Visitor cars may park for up to 4 hours. Cars blocking the gate or ramp may be towed at the owner's cost.""",
+
+    """Section 6 - Tenants and Security
+6.1 Owners who rent out their flat must submit the tenant's CNIC copy, police verification (tenant registration
+form from the local police station) and a copy of the rent agreement to the committee before the tenant moves in.
+6.2 Owners remain responsible for their tenant's maintenance dues.
+6.3 Guards keep a visitor register. Delivery riders are not allowed above the ground floor after 11 pm.
+6.4 Shifting of furniture (moving in or out) is allowed from 9 am to 8 pm only, with one day's notice to the guard.
+
+Section 7 - General Rules
+7.1 Garbage must be kept in closed bags at the collection point by 10 am. Throwing garbage from balconies is fined Rs 1,000.
+7.2 Pets are allowed inside flats. Pets must be on a leash in common areas and owners must clean up after them.
+7.3 The rooftop is common property. Installing private solar panels or water tanks on the roof needs written
+permission from the committee, and the space is given on a first come basis.
+7.4 Disputes between residents are first heard by the committee. Its decision may be appealed at the next General Body meeting.""",
+]
+
+RAHAT_MINUTES_SEP = [
+    """RAHAT RESIDENCY - MINUTES OF MANAGING COMMITTEE MEETING
+Date: 14 September 2026. Venue: Ground floor community room, Block B.
+Present: President Tariq Mehmood (C-401), General Secretary Nadia Farooq (A-104), Treasurer Usman Ghani (B-202),
+members Faisal Iqbal (C-103) and Rubina Khalid (A-303). Quorum complete.
+
+Item 1 - Generator fuel charge
+Diesel prices have increased and load shedding in Federal B Area is 4 to 6 hours a day.
+Decision: From October 2026, a generator fuel charge of Rs 800 per flat per month will be added to the
+maintenance bill, so the total monthly bill is Rs 5,300. The charge will be reviewed in January 2027. Approved 4 to 1.
+
+Item 2 - Lift repair, Block C
+The Block C lift motor needs rewinding. Quotation from Al-Madina Lift Services: Rs 185,000.
+Decision: Approved, to be paid from the Sinking Fund because the cost is above Rs 100,000 and the
+General Body approved repairs of the lifts in the last AGM. Work to be completed by 15 October 2026.""",
+
+    """Item 3 - CCTV cameras
+Residents requested cameras after two motorbike thefts in August.
+Decision: 8 CCTV cameras will be installed at the gate, parking and each block entrance. Budget Rs 160,000
+from the Sinking Fund. Faisal Iqbal will get three quotations.
+
+Item 4 - Defaulters
+11 flats have dues pending for more than 2 months. Decision: The Treasurer will send polite reminders through
+the system. Flats with more than 3 months pending will get a written notice under Bylaws Section 2.5.
+
+Item 5 - Next meeting: second Sunday of November 2026.""",
+]
+
+RAHAT_MINUTES_NOV = [
+    """RAHAT RESIDENCY - MINUTES OF MANAGING COMMITTEE MEETING
+Date: 8 November 2026. Venue: Ground floor community room, Block B.
+Present: President Tariq Mehmood, General Secretary Nadia Farooq, Treasurer Usman Ghani, member Faisal Iqbal.
+Absent: Rubina Khalid (informed). Quorum complete.
+
+Item 1 - Follow up from September
+The Block C lift repair was completed on 12 October 2026 for Rs 185,000. CCTV: lowest quotation of
+Rs 148,000 from SecureVision Karachi was accepted. Installation is scheduled for the first week of December 2026.
+
+Item 2 - Water shortage
+KWSC supply has been irregular since October. The association ordered 22 tankers in October at Rs 4,500 each.
+Decision: The tanker cost will be divided equally and charged once: Rs 2,100 per flat, added to the
+December 2026 bill. A request letter will be sent to the KWSC office in Federal B Area.""",
+
+    """Item 3 - Rooftop solar
+Five flat owners asked for permission to install solar panels on the Block A roof.
+Decision: Permission granted under Bylaws Section 7.3 for up to 5 flats on Block A roof, each limited to 6 panels.
+The panels must be fixed on proper stands without drilling into the roof waterproofing.
+
+Item 4 - Fumigation
+Termite and cockroach fumigation of stairs, ducts and basement on Sunday 13 December 2026, 9 am to 1 pm.
+Residents should keep windows on the duct side closed. Cost Rs 35,000 from the maintenance fund.
+
+Item 5 - Guard salary
+The guard salary increases from Rs 32,000 to Rs 37,000 per month (the new minimum wage) from November 2026.
+No increase in maintenance charges for now. The Treasurer will review the budget at the AGM in January 2027.""",
+]
+
+RAHAT_NOTICE_DEC = [
+    """RAHAT RESIDENCY - NOTICE TO ALL RESIDENTS
+Date: 1 December 2026
+
+1. Water supply shutdown: The underground tank will be cleaned on Saturday 12 December 2026.
+Water supply will be off from 9 am to 5 pm. Please store water the night before.
+
+2. Fumigation: Sunday 13 December 2026, 9 am to 1 pm. Keep duct windows closed and keep children and pets
+away from stairs during this time.
+
+3. December bill: Rs 5,300 monthly charge plus a one-time water tanker charge of Rs 2,100 = Rs 7,400 per flat,
+due by 7 December 2026 (decision of the 8 November 2026 meeting).
+
+4. CCTV installation in the first week of December. Workers will need access to the parking and block entrances.
+
+5. Annual General Meeting: Sunday 17 January 2027 at 11 am, community room. Committee elections will be held.
+
+- General Secretary, Rahat Residency Owners Association""",
+]
