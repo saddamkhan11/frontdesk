@@ -167,8 +167,8 @@ the minutes about the fee increase compete with the bylaw. Run the script after 
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    copy .env.example .env        # fill SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, GROQ_API_KEY
-   .\.venv\Scripts\python.exe -m scripts.seed_rahat # optional: adds Rahat Residency only
    .\.venv\Scripts\python.exe -m scripts.seed       # demo data (downloads the embedding model once)
+   .\.venv\Scripts\python.exe -m scripts.seed_rahat # optional: adds Rahat Residency only
    .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
    ```
    API docs: http://localhost:8000/docs
