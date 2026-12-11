@@ -206,7 +206,9 @@ AGENT_TOOLS = {
     "complaint": ["create_complaint", "search_rules", "find_technician", "assign_technician",
                   "get_complaint_status", "update_complaint", "get_overdue_complaints",
                   "draft_technician_reminders"],
-    "dues": ["get_dues", "get_dues_summary", "mark_payment", "draft_reminders"],
+    # search_documents too: questions like "why is my bill Rs 7,400?" need the minutes, and without
+    # a search tool the LLM was tempted to invent the charge instead of looking it up.
+    "dues": ["get_dues", "get_dues_summary", "mark_payment", "draft_reminders", "search_documents"],
     "knowledge": ["search_documents", "list_documents"],
     "notice": ["draft_notice", "search_documents"],
     "general": [],

@@ -23,7 +23,7 @@ def script(monkeypatch, replies):
 
 def test_residents_do_not_get_admin_tools(resident, admin):
     names = {t.name for t in tools_for("dues", resident)}
-    assert names == {"get_dues"}
+    assert names == {"get_dues", "search_documents"}
     assert "mark_payment" in {t.name for t in tools_for("dues", admin)}
 
 
@@ -105,3 +105,22 @@ def test_invented_citation_is_removed():
     answer = "Rs 1,200 per month [Minutes 12 Aug 2026, page 1] and pool 6am [Bylaws 2023, page 9]."
     assert graph.remove_unbacked_citations(answer, sources) == \
         "Rs 1,200 per month [Minutes 12 Aug 2026, page 1] and pool 6am."
+
+
+def test_charge_questions_go_to_documents():
+    """'How much is the X charge / since when' is a rule question, not a payment lookup.
+    Keyword routing (used when the LLM router fails) must send it to the knowledge agent."""
+    assert graph.keyword_route("Generator charge kitna hai aur kab se laga?") == "knowledge"
+    assert graph.keyword_route("Mera bill paid hai?") == "dues"
+
+
+def test_dues_agent_can_search_documents(resident, admin):
+    """Without a search tool the dues agent invented a generator charge; now it can look it up."""
+    for member in (resident, admin):
+        assert "search_documents" in {t.name for t in tools_for("dues", member)}
+
+
+def test_wide_bracket_citations_are_normalised_and_checked():
+    sources = [{"citation": "Minutes 14 Sep 2026, page 1"}]
+    answer = "Rs 800 \u3010Minutes 14 Sep 2026, page 1\u3011. Fake \u3010Bylaws 1999, page 9\u3011."
+    assert graph.remove_unbacked_citations(answer, sources) == "Rs 800 [Minutes 14 Sep 2026, page 1]. Fake."

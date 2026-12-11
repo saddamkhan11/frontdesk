@@ -47,11 +47,16 @@ KEYWORDS = {
     "notice": ["notice", "announce", "announcement", "elaan"],
     "knowledge": ["rule", "bylaw", "minutes", "meeting", "decide", "decision", "policy", "allowed", "qanoon", "faisla"],
 }
+# "How much is the generator charge / since when" is a question about a RULE, even though it sounds
+# like money, so these words win over the dues words above.
+CHARGE_RULE_WORDS = ["charge", "kab se", "since when"]
 
 
 def keyword_route(message: str) -> str:
     """Fallback router if the LLM's JSON can't be parsed."""
     text = message.lower()
+    if any(w in text for w in CHARGE_RULE_WORDS):
+        return "knowledge"
     for agent, words in KEYWORDS.items():
         if any(w in text for w in words):
             return agent
@@ -135,6 +140,9 @@ def remove_unbacked_citations(answer: str, sources: list[dict]) -> str:
     A fake citation would look like proof from the bylaws, so the CODE enforces it:
     a citation survives only if its label is in ctx.sources (filled by the search tools).
     """
+    # Some models write 【Label, page N】 instead of [Label, page N]: normalise first, so those
+    # are checked too and the UI shows one consistent style.
+    answer = answer.replace("\u3010", "[").replace("\u3011", "]")
     real = {s["citation"] for s in sources}
     return CITATION.sub(lambda m: m.group(0) if m.group(1) in real else "", answer).strip()
 
