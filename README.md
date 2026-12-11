@@ -16,6 +16,8 @@ Technicians are stored as records only (no login in v1).
 | | |
 |---|---|
 | **Live app** | https://frontdesk.atomtechsolution.com (AWS EC2, see [deploy/aws/STEP_BY_STEP.md](deploy/aws/STEP_BY_STEP.md)) |
+| **Android app** | Flutter WebView in [mobile/](mobile/README.md) |
+| **Presentation** | [docs/SocietyDesk_Presentation.pptx](docs/SocietyDesk_Presentation.pptx) |
 | **API** | `https://<your-api>.onrender.com/docs` *(add after deploying)* |
 | **Demo video** | `<link>` *(add after recording, see [DEMO_SCRIPT.md](DEMO_SCRIPT.md))* |
 

@@ -30,3 +30,6 @@ backend/seed_data/
 
 # ---- Claude Code local settings (personal) ----
 .claude/settings.local.json
+
+# ---- Built app files (share them directly, not via git) ----
+*.apk
